@@ -1,14 +1,12 @@
 import express from "express";
 import { configDotenv } from "dotenv";
-import { OpenAI } from "openai";
+import { client } from "./config/openai/index.js";
 configDotenv()
 
 const app = express()
 app.use(express.json());
 
-const client = new OpenAI({
-    apiKey: process.env.OPEN_API_KEY
-})
+
 const port = process.env.PORT || 3000
 
 async function AIResponse(input_text) {
